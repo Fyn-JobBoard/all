@@ -1,0 +1,33 @@
+name: Fyn - dev
+
+include:
+  - path: api/compose.dev.yml
+  - path: scraper/docker-compose.yml
+
+services:
+  api:
+    env_file:
+      - .env/api.env
+    expose:
+      - 3000
+    ports:
+      - 3000:3000
+  front-student:
+    extends:
+      file: fronts/students/compose.dev.yml
+      service: app
+    ports:
+      - 5173:5173
+    env_file:
+      - .env/fronts/students.env
+    depends_on:
+      api:
+        condition: service_healthy
+  scraper:
+    env_file:
+      - .env/scraper.env
+    environment:
+      API_HOST: http://api
+    depends_on:
+      api:
+        condition: service_healthy

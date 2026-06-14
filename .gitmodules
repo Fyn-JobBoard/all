@@ -1,0 +1,9 @@
+[submodule "api"]
+	path = api
+	url = https://github.com/Fyn-JobBoard/api
+[submodule "fronts/students"]
+	path = fronts/students
+	url = https://github.com/Fyn-JobBoard/front-students
+[submodule "scraper"]
+	path = scraper
+	url = https://github.com/Fyn-JobBoard/scrapper
